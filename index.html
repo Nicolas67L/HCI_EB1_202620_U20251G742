@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conecta Salud | Plataforma Integral</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Barra superior de estado del sistema y navegación rápida -->
+  <header class="app-header">
+    <div class="container header-content">
+      <div class="brand" onclick="navegarA('pantalla-1')" role="button" tabindex="0">
+        <span class="brand-icon" aria-hidden="true">✚</span>
+        <span class="brand-name">CONECTA SALUD</span>
+      </div>
+      <nav class="quick-nav" aria-label="Navegación entre pantallas">
+        <button type="button" class="nav-pill active" id="nav-p1" onclick="navegarA('pantalla-1')">1. Inicio</button>
+        <button type="button" class="nav-pill" id="nav-p2" onclick="navegarA('pantalla-2')">2. Grupo</button>
+        <button type="button" class="nav-pill" id="nav-p3" onclick="navegarA('pantalla-3')">3. Calendario</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-wrapper">
+
+    <!-- =================================================================
+         PANTALLA 1: BIENVENIDA (Boceto Página 8)
+    ================================================================== -->
+    <section id="pantalla-1" class="screen active" aria-labelledby="titulo-p1">
+      <div class="welcome-grid">
+        <div class="welcome-info">
+          <span class="pill-tag">Bienestar ciudadano</span>
+          <h1 id="titulo-p1">CONECTA SALUD <span class="cross-accent">✚</span></h1>
+          <p class="hero-subtitle">
+            Buscamos mejorar la experiencia de las personas al acceder a servicios médicos.
+          </p>
+
+          <div class="cta-group">
+            <button type="button" class="btn btn-primary btn-lg" onclick="abrirAuth('login')">
+              Iniciar sesión
+            </button>
+            <button type="button" class="btn btn-secondary btn-lg" onclick="abrirAuth('registro')">
+              Registrarse
+            </button>
+          </div>
+
+          <!-- Accesos directos a los perfiles/pantallas del proyecto -->
+          <div class="demo-shortcuts">
+            <p class="shortcut-label">Explorar vistas del prototipo:</p>
+            <div class="shortcut-buttons">
+              <button type="button" class="btn btn-sm btn-outline" onclick="navegarA('pantalla-2')">
+                Pantalla 2: Grupo Familiar →
+              </button>
+              <button type="button" class="btn btn-sm btn-outline" onclick="navegarA('pantalla-3')">
+                Pantalla 3: Calendario Laboral →
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="welcome-visual" aria-hidden="true">
+          <div class="visual-card">
+            <div class="medical-cross">
+              <div class="cross-v"></div>
+              <div class="cross-h"></div>
+            </div>
+            <p class="visual-caption">Accede a consultas, análisis y cirugías de forma rápida y organizada</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         PANTALLA DE ACCESO: VALIDACIÓN DE FORMULARIO (Login / Registro)
+    ================================================================== -->
+    <section id="pantalla-auth" class="screen" aria-labelledby="titulo-auth">
+      <div class="top-nav-bar">
+        <button type="button" class="btn btn-back" onclick="navegarA('pantalla-1')">
+          ← Regresar
+        </button>
+      </div>
+
+      <div class="card form-card">
+        <h2 id="titulo-auth">Iniciar sesión</h2>
+        <p id="subtitulo-auth" class="text-muted">
+          Ingresa tus credenciales para continuar.
+        </p>
+
+        <div id="auth-alert" class="alert alert-error hidden" role="alert"></div>
+
+        <form id="form-auth" novalidate>
+          <div id="grupo-nombre" class="form-group hidden">
+            <label for="input-nombre">Nombre completo</label>
+            <input type="text" id="input-nombre" placeholder="Ej. Ana Torres">
+            <small class="error-msg" id="error-nombre"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="input-correo">Correo electrónico</label>
+            <input type="email" id="input-correo" placeholder="nombre@ejemplo.com" required>
+            <small class="error-msg" id="error-correo"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="input-password">Contraseña</label>
+            <input type="password" id="input-password" placeholder="Mínimo 6 caracteres" required>
+            <small class="error-msg" id="error-password"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="select-destino">¿Qué vista deseas abrir al ingresar?</label>
+            <select id="select-destino">
+              <option value="pantalla-2">Pantalla 2: Administración de Grupo</option>
+              <option value="pantalla-3">Pantalla 3: Calendario Semanal</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg btn-block">
+            Continuar
+          </button>
+        </form>
+
+        <div class="auth-switch">
+          <span id="texto-switch">¿No tienes cuenta?</span>
+          <button type="button" id="btn-switch-auth" class="link-btn" onclick="alternarModoAuth()">
+            Regístrate aquí
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         PANTALLA 2: GESTIÓN DE ACTIVIDADES DEL GRUPO (Boceto Página 9)
+    ================================================================== -->
+    <section id="pantalla-2" class="screen" aria-labelledby="titulo-p2">
+      <div class="top-nav-bar space-between">
+        <button type="button" class="btn btn-back" onclick="navegarA('pantalla-1')">
+          ← Regresar
+        </button>
+        <button type="button" class="btn btn-sm btn-outline" onclick="navegarA('pantalla-3')">
+          Ver en Calendario (P3) →
+        </button>
+      </div>
+
+      <div class="card">
+        <div class="grupo-header-grid">
+          <div class="grupo-row">
+            <span class="grupo-badge">Administradores</span>
+            <div class="grupo-items" id="lista-admins">
+              <span class="person-chip admin-chip">✚ Juan Pablo</span>
+              <span class="person-chip admin-chip" id="chip-tu">✚ Tú</span>
+              <button type="button" class="btn btn-sm btn-outline" onclick="abrirModalAgregar()">
+                Agregar +
+              </button>
+            </div>
+          </div>
+
+          <div class="grupo-row miembros-row">
+            <div class="grupo-left-part">
+              <span class="grupo-badge secondary-badge">Miembros</span>
+              <div class="grupo-items" id="lista-miembros">
+                <span class="person-chip member-chip">• María 😊</span>
+                <span class="person-chip member-chip">• Carlos 😊</span>
+              </div>
+            </div>
+
+            <button type="button" id="btn-ia" class="btn btn-ia" onclick="toggleIA()">
+              Habilitar IA ✨
+            </button>
+          </div>
+        </div>
+
+        <div id="banner-ia" class="ia-banner hidden" role="status">
+          <strong>🤖 Asistente IA habilitado:</strong> Sugerirá horarios óptimos para tu grupo. Siempre pedirá autorización antes de confirmar.
+        </div>
+
+        <hr class="divider">
+
+        <div class="p2-middle-grid">
+          <div>
+            <h2 id="titulo-p2" class="section-box-title">Actividades</h2>
+            <p class="helper-text">Marca una o varias actividades médicas:</p>
+
+            <div class="checklist-group">
+              <label class="check-card">
+                <input type="checkbox" name="actividad" value="Cita Médica" onchange="actualizarVistaPrevia()">
+                <span class="check-label">CITA MÉDICA</span>
+                <span class="custom-checkbox" aria-hidden="true"></span>
+              </label>
+
+              <label class="check-card">
+                <input type="checkbox" name="actividad" value="Análisis" onchange="actualizarVistaPrevia()">
+                <span class="check-label">Análisis</span>
+                <span class="custom-checkbox" aria-hidden="true"></span>
+              </label>
+
+              <label class="check-card">
+                <input type="checkbox" name="actividad" value="Cirugía" onchange="actualizarVistaPrevia()">
+                <span class="check-label">CIRUGÍA</span>
+                <span class="custom-checkbox" aria-hidden="true"></span>
+              </label>
+            </div>
+            <small class="error-msg" id="error-actividad"></small>
+          </div>
+
+          <div>
+            <div class="preview-box" id="panel-preview">
+              <div class="preview-placeholder" id="preview-vacio">
+                <span class="preview-icon">📋</span>
+                <h4>Vista previa de la solicitud</h4>
+                <p>Selecciona una actividad y un miembro para visualizar aquí los detalles antes de registrar.</p>
+              </div>
+              <div class="preview-content hidden" id="preview-lleno"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="p2-bottom-grid">
+          <div>
+            <label for="select-miembro" class="sr-only">Seleccionar Miembro</label>
+            <select id="select-miembro" class="select-destacado" onchange="actualizarVistaPrevia()">
+              <option value="">Miembro ▾</option>
+              <option value="Juan Pablo (Admin)">Juan Pablo (Admin)</option>
+              <option value="Tú (Admin)">Tú (Admin)</option>
+              <option value="María">María</option>
+              <option value="Carlos">Carlos</option>
+            </select>
+            <small class="error-msg" id="error-miembro"></small>
+          </div>
+
+          <div>
+            <button type="button" class="btn btn-registrar btn-lg" onclick="validarYRegistrarGrupo()">
+              REGISTRAR
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" class="fab-help" onclick="abrirModalAyuda()" aria-label="Ayuda">?</button>
+    </section>
+
+    <!-- =================================================================
+         PANTALLA 3: CALENDARIO SEMANAL Y CHAT DE VOZ (Boceto Página 10)
+    ================================================================== -->
+    <section id="pantalla-3" class="screen" aria-labelledby="titulo-p3">
+      <div class="top-nav-bar space-between">
+        <button type="button" class="btn btn-back" onclick="navegarA('pantalla-1')">
+          ← Regresar
+        </button>
+        <span class="segment-tag">Gestión rápida · Horario semanal</span>
+      </div>
+
+      <div class="card p3-card">
+        <div class="calendar-header">
+          <h2 id="titulo-p3" class="calendar-title">CALENDARIO</h2>
+          <p class="helper-text">Haz clic en un evento para ver detalles o en una celda vacía para agendar.</p>
+        </div>
+
+        <!-- Cuadrícula del Calendario (L M M J V S D x 4 bloques horarios del boceto) -->
+        <div class="calendar-scroll-wrapper">
+          <table class="schedule-table" aria-label="Calendario semanal de actividades médicas">
+            <thead>
+              <tr>
+                <th class="time-col-header">Horario</th>
+                <th>L</th>
+                <th>M</th>
+                <th>M</th>
+                <th>J</th>
+                <th>V</th>
+                <th>S</th>
+                <th>D</th>
+              </tr>
+            </thead>
+            <tbody id="calendario-body">
+              <!-- Fila 1: 00:00 - 6:00 -->
+              <tr>
+                <td class="time-cell">00:00<br>-<br>6:00</td>
+                <td class="slot-cell" data-dia="Lunes" data-hora="00:00 - 6:00"></td>
+                <td class="slot-cell" data-dia="Martes" data-hora="00:00 - 6:00"></td>
+                <td class="slot-cell" data-dia="Miércoles" data-hora="00:00 - 6:00"></td>
+                <td class="slot-cell" data-dia="Jueves" data-hora="00:00 - 6:00"></td>
+                <td class="slot-cell" data-dia="Viernes" data-hora="00:00 - 6:00"></td>
+                <td class="slot-cell" data-dia="Sábado" data-hora="00:00 - 6:00"></td>
+                <td class="slot-cell" data-dia="Domingo" data-hora="00:00 - 6:00"></td>
+              </tr>
+              <!-- Fila 2: 6:00 - 12:00 (CIRUGÍA en Martes como en el boceto) -->
+              <tr>
+                <td class="time-cell">6:00<br>-<br>12:00</td>
+                <td class="slot-cell" data-dia="Lunes" data-hora="6:00 - 12:00"></td>
+                <td class="slot-cell" data-dia="Martes" data-hora="6:00 - 12:00">
+                  <button type="button" class="event-pill event-cirugia" onclick="verDetalleEvento('CIRUGÍA', 'Martes', '6:00 - 12:00')">
+                    CIRUGÍA
+                  </button>
+                </td>
+                <td class="slot-cell" data-dia="Miércoles" data-hora="6:00 - 12:00"></td>
+                <td class="slot-cell" data-dia="Jueves" data-hora="6:00 - 12:00"></td>
+                <td class="slot-cell" data-dia="Viernes" data-hora="6:00 - 12:00"></td>
+                <td class="slot-cell" data-dia="Sábado" data-hora="6:00 - 12:00"></td>
+                <td class="slot-cell" data-dia="Domingo" data-hora="6:00 - 12:00"></td>
+              </tr>
+              <!-- Fila 3: 12:00 - 18:00 (ANÁLISIS en Jueves como en el boceto) -->
+              <tr>
+                <td class="time-cell">12:00<br>-<br>18:00</td>
+                <td class="slot-cell" data-dia="Lunes" data-hora="12:00 - 18:00"></td>
+                <td class="slot-cell" data-dia="Martes" data-hora="12:00 - 18:00"></td>
+                <td class="slot-cell" data-dia="Miércoles" data-hora="12:00 - 18:00"></td>
+                <td class="slot-cell" data-dia="Jueves" data-hora="12:00 - 18:00">
+                  <button type="button" class="event-pill event-analisis" onclick="verDetalleEvento('ANÁLISIS', 'Jueves', '12:00 - 18:00')">
+                    ANÁLISIS
+                  </button>
+                </td>
+                <td class="slot-cell" data-dia="Viernes" data-hora="12:00 - 18:00"></td>
+                <td class="slot-cell" data-dia="Sábado" data-hora="12:00 - 18:00"></td>
+                <td class="slot-cell" data-dia="Domingo" data-hora="12:00 - 18:00"></td>
+              </tr>
+              <!-- Fila 4: 18:00 - 24:00 -->
+              <tr>
+                <td class="time-cell">18:00<br>-<br>24:00</td>
+                <td class="slot-cell" data-dia="Lunes" data-hora="18:00 - 24:00"></td>
+                <td class="slot-cell" data-dia="Martes" data-hora="18:00 - 24:00"></td>
+                <td class="slot-cell" data-dia="Miércoles" data-hora="18:00 - 24:00"></td>
+                <td class="slot-cell" data-dia="Jueves" data-hora="18:00 - 24:00"></td>
+                <td class="slot-cell" data-dia="Viernes" data-hora="18:00 - 24:00"></td>
+                <td class="slot-cell" data-dia="Sábado" data-hora="18:00 - 24:00"></td>
+                <td class="slot-cell" data-dia="Domingo" data-hora="18:00 - 24:00"></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Controles inferiores fieles al boceto de Pantalla 3 -->
+        <div class="p3-actions-area">
+          <div class="p3-left-buttons">
+            <button type="button" id="btn-voz" class="btn btn-voz btn-lg" onclick="activarChatVoz()">
+              <span aria-hidden="true">🎙️</span> CHAT DE VOZ
+            </button>
+
+            <button type="button" class="btn btn-primary btn-lg" onclick="abrirModalNuevaCitaCalendario()">
+              REGISTRAR CITA
+            </button>
+          </div>
+
+          <div class="p3-notif-row">
+            <button type="button" id="btn-notificaciones" class="btn btn-notificaciones btn-lg" onclick="toggleNotificaciones()">
+              <span aria-hidden="true">🔔</span> HABILITAR NOTIFICACIONES
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =================================================================
+       VENTANA EMERGENTE (MODAL) REUTILIZABLE DE CONFIRMACIÓN
+  ================================================================== -->
+  <div id="modal-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="modal-titulo">Confirmación</h3>
+        <button type="button" class="btn-close-modal" onclick="cerrarModal()" aria-label="Cerrar ventana">
+          ✕
+        </button>
+      </div>
+      <div id="modal-cuerpo" class="modal-body"></div>
+      <div id="modal-footer" class="modal-footer">
+        <button type="button" class="btn btn-primary" onclick="cerrarModal()">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
